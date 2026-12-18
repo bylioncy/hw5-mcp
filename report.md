@@ -110,19 +110,22 @@ $body | curl.exe -i http://127.0.0.1:8000/mcp --json "@-" -H "Accept: applicatio
 
 ```bash
 sudo docker build -t hw5-mcp .
-sudo docker run -d --name hw5-mcp -p 8000:8000 hw5-mcp
+sudo docker run -d --name hw5-mcp -p 127.0.0.1:8000:8000 hw5-mcp
 sudo docker ps
 ```
 
-Docker-образ успешно собран, контейнер запущен на порту 8000.
+Docker-образ успешно собран, контейнер запущен на порту 8000. Доступ к серверу ограничен localhost виртуальной машины.
 
 [Сборка образа](screenshots/10_docker_build.jpg)
 
 [Запуск контейнера](screenshots/11_docker_run.jpg)
 
+[Проверка после ограничения доступа к localhost](screenshots/20_vm_localhost.jpg)
+
 ### Проверка работоспособности сервера
 
 Проверил endpoint /healthz на ВМ и по публичному IP. Получил HTTP 200 OK и ответ `{"status":"ok"}`.
+Проверки по публичному IP проводились до ограничения доступа к серверу через localhost.
 
 [Проверка на ВМ](screenshots/12_healthz_local.jpg)
 
@@ -161,8 +164,6 @@ curl -i http://127.0.0.1:8000/mcp \
 - [Вызов ping по публичному IP](screenshots/16_remote_ping.jpg)
 - [Поиск клуба orbit на ВМ](screenshots/17_lookup_club_room.jpg)
 - [Поиск клуба ORBIT на ВМ](screenshots/18_lookup_club_not_found.jpg)
-
-## 10. Вопрос ассистенту
 
 ## 10. Вопрос ассистенту
 
