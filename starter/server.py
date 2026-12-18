@@ -22,7 +22,7 @@ def create_app():
         json_response=True,
         max_request_body_size=16384,
         transport_security=TransportSecuritySettings(
-            allowed_hosts=["localhost:*", "127.0.0.1:*", "153.51.190.238:8000"],
+            allowed_hosts=["localhost:*", "127.0.0.1:*"],
             allowed_origins=["http://localhost:*", "http://127.0.0.1:*"],
         ),
     )

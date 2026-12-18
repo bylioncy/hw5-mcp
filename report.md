@@ -1,6 +1,6 @@
 # Отчет по ДЗ 5
 
-Я нарешал на **8 баллов**
+Я выполнил задание на **8 баллов**.
 
 ## 4. Готовый инструмент на localhost
 
@@ -110,11 +110,11 @@ $body | curl.exe -i http://127.0.0.1:8000/mcp --json "@-" -H "Accept: applicatio
 
 ```bash
 sudo docker build -t hw5-mcp .
-sudo docker run -d --name hw5-mcp -p 8000:8000 hw5-mcp
+sudo docker run -d --name hw5-mcp -p 127.0.0.1:8000:8000 hw5-mcp
 sudo docker ps
 ```
 
-Docker-образ успешно собран, контейнер запущен на порту 8000.
+Docker-образ успешно собран, контейнер запущен на порту 8000. Доступ к серверу ограничен localhost.
 
 [Сборка образа](screenshots/10_docker_build.jpg)
 
@@ -122,7 +122,9 @@ Docker-образ успешно собран, контейнер запущен
 
 ### Проверка работоспособности сервера
 
-Проверил endpoint /healthz на ВМ и по публичному IP. Получил HTTP 200 OK и ответ `{"status":"ok"}`.
+Проверил endpoint /healthz на ВМ и по публичному IP. В обоих случаях получил HTTP 200 OK и ответ `{"status":"ok"}`.
+
+Проверка по публичному IP была выполнена до ограничения доступа к серверу через localhost.
 
 [Проверка на ВМ](screenshots/12_healthz_local.jpg)
 
@@ -130,9 +132,13 @@ Docker-образ успешно собран, контейнер запущен
 
 ### Вывод одного сеанса на ВМ
 
+Проверил состояние контейнера:
+
 ```bash
 sudo docker ps
 ```
+
+Запрос списка инструментов:
 
 ```bash
 curl -i http://127.0.0.1:8000/mcp \
@@ -141,6 +147,8 @@ curl -i http://127.0.0.1:8000/mcp \
   -H "MCP-Protocol-Version: 2025-11-25" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
+
+Вызов поиска аудитории:
 
 ```bash
 curl -i http://127.0.0.1:8000/mcp \
@@ -161,7 +169,3 @@ curl -i http://127.0.0.1:8000/mcp \
 - [Вызов ping по публичному IP](screenshots/16_remote_ping.jpg)
 - [Поиск клуба orbit на ВМ](screenshots/17_lookup_club_room.jpg)
 - [Поиск клуба ORBIT на ВМ](screenshots/18_lookup_club_not_found.jpg)
-
-## 10. Вопрос ассистенту
-
-Не выполнял.
